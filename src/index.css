@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #FAF7EF;
+    color: #202124;
+    overflow-x: hidden;
+  }
+
+  h1, h2 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes editorialReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slowPanZoom {
+  0% {
+    transform: scale(1) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.045) translate3d(-1%, -0.5%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0%, 0%, 0);
+  }
+}
+
+@keyframes dataStreamFlow {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(220%);
+    opacity: 0;
+  }
+}
+
+@keyframes beltGlide {
+  0% {
+    transform: translateX(-12%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(112%);
+    opacity: 0;
+  }
+}
+
+@keyframes gearRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gentleBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes softHalo {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.03);
+  }
+}
+
+.animate-editorial-reveal {
+  animation: editorialReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slow-pan {
+  animation: slowPanZoom 28s ease-in-out infinite;
+}
+
+.animate-data-stream {
+  animation: dataStreamFlow 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-belt-glide {
+  animation: beltGlide 18s linear infinite;
+}
+
+.animate-gear-slow {
+  animation: gearRotate 26s linear infinite;
+  transform-origin: center;
+}
+
+.animate-gentle-bob {
+  animation: gentleBob 5.2s ease-in-out infinite;
+}
+
+.animate-soft-halo {
+  animation: softHalo 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-editorial-reveal,
+  .animate-slow-pan,
+  .animate-data-stream,
+  .animate-belt-glide,
+  .animate-gear-slow,
+  .animate-gentle-bob,
+  .animate-soft-halo {
+    animation: none !important;
+  }
+}
